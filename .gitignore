@@ -1,0 +1,15 @@
+data/
+checkpoints/
+outputs*/
+outputs_wpvlmedseg_*/
+.cache/
+.conda_envs/
+.tmp_conda/
+.validation_wpvlmedseg/
+.ipynb_checkpoints/
+.vscode/
+__pycache__/
+*.py[cod]
+*.pth
+*.pt
+*.log

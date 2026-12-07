@@ -1,0 +1,139 @@
+DATASET:
+  NAME: ClinicDB
+  TRAIN_PATH: ./data/ClinicDB/Train_Folder/
+  VAL_PATH: ./data/ClinicDB/Val_Folder/
+  TEST_PATH: ./data/ClinicDB/Test_Folder/
+  TEXT_PROMPT_PATH: ./data/ClinicDB/Prompts_Folder/
+  SIZE: 224
+  MODALITY: endo
+  MASK_THRESHOLD: 127
+  PREPROCESS:
+    KEEP_ASPECT_RATIO: false
+    PAD_MODE: edge
+    NORMALIZE: imagenet_clip
+    ENDO_CROP_VALID_FOV: false
+    ENDO_ENHANCE_TRAIN: false
+    ENDO_ENHANCE_EVAL: false
+    
+TRAIN:
+  AUX_WEIGHT: 0.25
+  AUX_WEIGHTS:
+  - 0.5
+  - 0.3
+  - 0.2
+  BATCH_SIZE: 20
+  CE_WEIGHT: 0.5
+  CLIP_WEIGHT: 0.1
+  DICE_WEIGHT: 0.5
+  GATE_LR: 5.0e-05
+  GRAD_CLIP: 1.0
+  LEARNING_RATE: 0.0003
+  MIN_LR: 1.0e-05
+  NUM_EPOCHS: 100
+  NUM_WORKERS: 8
+  WEIGHT_DECAY: 0.0001
+  AUG:
+    HFLIP_P: 0.5
+    ENDO_ROTATE_P: 0.2
+    ENDO_ROTATE_DEG: 10.0
+    ENDO_FOCUS_CROP_P: 0.35
+    ENDO_FOCUS_SCALE:
+    - 0.75
+    - 1.0
+    ENDO_MIN_FG_KEEP: 0.9
+    ENDO_COLOR_P: 0.35
+    ENDO_GAMMA_P: 0.2
+    ENDO_BLUR_P: 0.1
+    ENDO_NOISE_P: 0.05
+    ENDO_NOISE_STD: 3.0
+    ENDO_OCCLUSION_P: 0.12
+    ENDO_OCCLUSION_REGIONS: 2
+    ENDO_OCCLUSION_AREA:
+    - 0.01
+    - 0.05
+    ENDO_VIEWPORT_P: 0.2
+    ENDO_VIEWPORT_RATIO:
+    - 0.84
+    - 0.98
+    ENDO_VIEWPORT_VIGNETTE_P: 0.5
+  PROMPT_AWARE:
+    ENABLED: False
+  CONDSEG_LITE:
+    ENABLED: False
+    CONSISTENCY_WEIGHT: 0.20
+    SMALL_AREA_THR: 0.05
+    SMALL_GAIN: 1.0
+    EMPTY_WEIGHT: 0.35
+    EDGE_WEIGHT: 0.15
+    EDGE_RADIUS: 1
+    NOISE_P: 0.60
+    NOISE_STD: 0.08
+    BLUR_P: 0.35
+    DROPOUT_P: 0.35
+    DROPOUT_RATIO: 0.08
+    CONTRAST_P: 0.40
+    CONTRAST_ALPHA: 0.10
+    CONF_THRESH: 0.70
+
+TEST:
+  BATCH_SIZE: 32
+  NUM_SAMPLES: 30
+  THRESHOLD: 0.45
+  USE_LATEST: false
+  TTA:
+    HFLIP: true
+    PROMPT_AWARE_HFLIP: False
+    SCALES: []
+    VFLIP: false
+    ROT90: []
+  POSTPROCESS:
+    ENABLE: false
+    
+MODEL:
+  CLIP_MODEL: unimedclip
+  BACKBONE: ViT-B/16
+  ADAPTER_DIM: 256
+  NUM_UPSCALE: 2
+  BETA: 2.35
+  GATE_INIT: 0.0
+  LAYERS:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  TEMPERATURE: 0.2
+  DEVICE: cuda
+  ALLOW_POSITIONAL_INTERPOLATION: true
+  TEXT_QUERY_ADAPTER:
+    ENABLED: true
+    NUM_MODALITIES: 9
+    HIDDEN_DIM: 512
+    DROPOUT: 0.05
+    RESIDUAL_SCALE_INIT: 0.0
+    LR_MULT: 5.0
+  DECODER:
+    TYPE: w_pvl_sr
+    GLOBAL_LAYERS:
+    - 3
+    - 6
+    - 9
+    - 12
+    GLOBAL_LAYERS_ONE_BASED: true
+    HYBRID_ALPHA_INIT: -1.5
+    HYBRID_FUSE: true
+    LOCAL_CHANNELS:
+    - 48
+    - 96
+    - 192
+    - 384
+    RETURN_AUX: true
+    LOCAL_MIXSTYLE: false
+    LOCAL_MIXSTYLE_P: 0.0
+    LOCAL_MIXSTYLE_ALPHA: 0.3
+    LOCAL_DROP_P: 0.0
